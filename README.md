@@ -1,5 +1,9 @@
 # Odoo development sandbox
 
+Run any Odoo version from **6.1 to the latest release** by mounting its source code.
+Odoo 17 and later run directly in the sandbox. For older versions, the agent
+starts a Docker container inside the sandbox with the dependencies that version needs.
+
 ## Install sbx
 
 #### Ubuntu 24.04 or later
