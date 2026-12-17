@@ -1,0 +1,9 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: set
+displayName: Odoo development
+
+kits:
+  - ref: docker.io/beledouxdenis/odoo-dev-sbx:base
+  - ref: docker.io/sbx/codex-mixin:latest
+  - ref: docker.io/sbx/claude-mixin:latest

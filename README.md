@@ -37,11 +37,9 @@ mkdir -p ~/projects/my-project
 cd ~/projects/my-project
 
 sbx run docker.io/beledouxdenis/odoo-dev-sbx:latest . \
-    $HOME/src/odoo \
-    $HOME/src/enterprise \
-    --kit docker.io/sbx/codex-mixin:latest \
-    --kit docker.io/sbx/claude-mixin:latest
+    "$HOME/src/odoo" \
+    "$HOME/src/enterprise"
 ```
 
-Omit the `enterprise` line if you don't have a separate Enterprise checkout.
-Keep only the `--kit` lines for the agents you want.
+Omit the Enterprise path if you don't have a separate checkout.
+Run `codex` or `claude` in the sandbox shell.
