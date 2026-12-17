@@ -80,3 +80,43 @@ sbx run docker.io/beledouxdenis/odoo-dev-sbx:latest . \
 
 Omit the `enterprise` line if you don't have a separate Enterprise checkout.
 Keep only the `--kit` lines for the agents you want.
+
+## Connect over SSH
+
+In another terminal on the host, configure SSH once and list your sandboxes:
+
+```sh
+sbx setup ssh
+sbx ls
+```
+
+Append `.sbx` to the sandbox name shown by `sbx ls`. For the example above:
+
+```sh
+ssh odoo-dev-sbx-my-project.sbx
+```
+
+## Create a ChatGPT project over SSH
+
+Start the sandbox with the Codex mixin and [configure SSH](#connect-over-ssh).
+Then open the ChatGPT desktop app.
+
+1. Click **+** next to **Projects** in the sidebar.
+
+   <img src="docs/chatgpt-projects.png" width="245" alt="Projects heading with the plus button on the right">
+
+2. Name the project `my-project`. Under **Source folders**, open the **This computer**
+   menu and select **Add remote**.
+
+   <img src="docs/chatgpt-add-remote.png" width="506" alt="Create project dialog with Add remote highlighted in the source folder menu">
+
+3. Enter a display name and the sandbox hostname, such as `odoo-dev-sbx-my-project.sbx`.
+   Leave **SSH port** blank, keep **No Auth** selected, and click **Save**.
+
+   <img src="docs/chatgpt-ssh-connection.png" width="503" alt="SSH connection named my-project with the sandbox hostname and No Auth selected">
+
+4. Select the new remote and choose the mounted project folder. Use the same
+   absolute path as on the host, such as `/Users/dle/projects/my-project`.
+   Click **Create project** and check that the project shows **Connected**.
+
+   <img src="docs/chatgpt-connected.png" width="573" alt="Connected ChatGPT project showing the mounted my-project folder">
