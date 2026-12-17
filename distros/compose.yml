@@ -1,0 +1,8 @@
+services:
+  odoo:
+    image: beledouxdenis/odoo-dev:${ODOO_IMAGE:?Set ODOO_IMAGE to a distribution codename}
+    working_dir: ${ODOO_SRC:-${PWD}}
+    volumes:
+      - ${ODOO_SRC:-${PWD}}:${ODOO_SRC:-${PWD}}:ro
+      - ./entrypoint.sh:/entrypoint.sh:ro
+    entrypoint: /entrypoint.sh

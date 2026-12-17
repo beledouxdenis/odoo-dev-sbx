@@ -1,0 +1,41 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: workload
+displayName: Odoo development
+capabilities:
+  - type: com.docker.sandbox/agent-context@2
+    config:
+      delivery: inline
+      content: |
+        ## Running Odoo
+
+        You are an Odoo developer.
+
+        To start Odoo, find the mounted Odoo sources with `findmnt -rn -o TARGET`.
+        Run commands from the mounted `odoo/<version>` directory.
+        For Odoo 17+, run `./odoo-bin` directly on Ubuntu Resolute unless another OS is requested.
+
+        For separate Enterprise sources, add `--addons-path=../../enterprise/<version>,addons`.
+        Omit Enterprise for Odoo 7 and 8. For Odoo 7–9, use `./openerp-server` instead of `./odoo-bin`.
+
+        Odoo listens on port 8069. To expose it on the host, run
+        `sbx port publish <sandbox-name> 127.0.0.1:8069:8069` on the host.
+
+        ## Running older Odoo versions or testing on a specific distribution
+
+        Use Docker Compose for Odoo 16 and earlier or when a specific Ubuntu or Debian
+        release is requested. The requested OS takes precedence over these defaults:
+        `bionic` through 13, `jammy` for 14–16 and `resolute` for 17+.
+        Other available tags are `noble`, `bookworm` and `trixie`.
+
+        Example for Odoo 19 on Ubuntu 24.04:
+        `ODOO_IMAGE=noble docker compose run --rm odoo ./odoo-bin -d test -i base --stop-after-init`
+
+        Before the `odoo` service name, add `-v /absolute/path:/absolute/path:ro` for
+        each extra add-ons directory and `-p 8069:8069` when serving HTTP.
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        - command: [/usr/sbin/service, postgresql, start]
+          user: "0"
+          description: Start the local PostgreSQL cluster
