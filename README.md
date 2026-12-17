@@ -2,10 +2,34 @@
 
 ## Install sbx
 
-- **Linux:** On Ubuntu 24.04+, add [Docker’s APT repository](https://docs.docker.com/ai/sandboxes/install/)
-  and run `sudo apt install docker-sbx`.
-- **macOS:** Run `brew trust docker/tap && brew install docker/tap/sbx`.
-- **Windows:** Run `winget install -h Docker.sbx`.
+#### Ubuntu 24.04 or later
+```sh
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(lsb_release -cs)
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+sudo apt install docker-sbx
+```
+
+#### macOS
+```sh
+brew trust docker/tap
+brew install docker/tap/sbx
+```
+
+#### Windows
+```sh
+winget install -h Docker.sbx
+```
 
 ## Prepare your sources
 
