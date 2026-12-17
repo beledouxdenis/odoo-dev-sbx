@@ -1,5 +1,10 @@
 # Odoo development sandbox
 
+Run AI coding agents in a disposable sandbox for Odoo development.
+With [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/), agents can
+install dependencies and run tests in an isolated microVM. Changes to mounted
+files persist on your machine after you remove the sandbox.
+
 Run any Odoo version from **6.1 to the latest release** by mounting its source code.
 Odoo 17 and later run directly in the sandbox. For older versions, the agent
 starts a Docker container inside the sandbox with the dependencies that version needs.
