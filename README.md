@@ -52,6 +52,35 @@ local sandboxes:
 sbx settings set ssh.agentForwardingEnabled false
 ```
 
+## Enable copy and paste (optional)
+
+To use `/copy` in Codex, enable `clipboard.textCopy`. This lets any sandbox
+process overwrite the text on your host clipboard.
+
+With all three settings off, you can still drag to select text in your
+host terminal and use its shortcuts to copy the selection or paste text
+into Codex.
+
+| Terminal | Copy selection | Paste into Codex |
+| --- | --- | --- |
+| Most Linux terminals and Windows Terminal | Ctrl+Shift+C | Ctrl+Shift+V |
+| macOS Terminal | Command+C | Command+V |
+
+If dragging doesn't select text, try holding Shift while you drag.
+
+Run only the commands you need on the host.
+
+```sh
+# Allow Codex's /copy command to write to the host clipboard (default: false)
+sbx settings set clipboard.textCopy true
+
+# Paste screenshots into Codex or Claude Code with Ctrl+V (default: false)
+sbx settings set clipboard.imagePaste true
+
+# Paste host clipboard text into graphical apps in the sandbox (default: false)
+sbx settings set clipboard.textPaste true
+```
+
 ## Prepare your sources
 
 Keep your [extracted Odoo archives](https://www.odoo.com/download) or Git
