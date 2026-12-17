@@ -42,6 +42,16 @@ brew install docker/tap/sbx
 winget install -h Docker.sbx
 ```
 
+## Disable SSH agent forwarding
+
+By default, sandbox processes can ask your host's SSH agent to authenticate
+or sign data. Run this once on the host to disable forwarding for all your
+local sandboxes:
+
+```sh
+sbx settings set ssh.agentForwardingEnabled false
+```
+
 ## Prepare your sources
 
 Keep your [extracted Odoo archives](https://www.odoo.com/download) or Git
