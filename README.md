@@ -9,6 +9,9 @@ Run any Odoo version from **6.1 to the latest release** by mounting its source c
 Odoo 17 and later run directly in the sandbox. For older versions, the agent
 starts a Docker container inside the sandbox with the dependencies that version needs.
 
+This repository contains only sandbox configuration and Dockerfiles. There is no code.
+It uses Docker images from [odoo-dev-container-images](https://github.com/beledouxdenis/odoo-dev-container-images).
+
 ![Docker Sandboxes dashboard showing a running Odoo sandbox and its network log](docs/sbx-dashboard.png)
 
 ## Install sbx
